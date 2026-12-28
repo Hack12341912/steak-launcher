@@ -27,25 +27,30 @@
 <body>
 
 <script>
-  // Hardcoded API keys
+  // ============================
+  // MANUAL API KEY ROTATION AREA
+  // ============================
   const allowedKeys = [
-    "DEVALLIANCE-KEY-9f3b1c",
-    "ALLIANCEBETA-KEY-7c2e8a"
+    "DEVALLIANCE-KEY-2025-A",
+    "ALLIANCEBETA-KEY-2025-B",
+    "DEVELOPER-BYPASS-KEY-2025-X",
+    "RESERVED-KEY-2025-R"
   ];
 
-  // Read ?key= from URL
+  // ============================
+  // DO NOT EDIT BELOW THIS LINE
+  // ============================
+
   const params = new URLSearchParams(window.location.search);
   const key = params.get("key");
 
-  // If key is valid → load launcher
   if (allowedKeys.includes(key)) {
     window.location.href = "launcher.html";
   } else {
-    // Otherwise → show 403
     document.body.innerHTML = `
       <h1 style="color:#69BE28;">403 — Forbidden</h1>
       <div class="error">
-        This Steak Networks API key is authorized exclusively for use on approved Google Sites domains.
+        This Steak Networks API key is authorized exclusively for approved Google Sites domains.
         <br><br>
         Access from any other website, embed, copied page, or unauthorized environment is strictly prohibited.
         Unauthorized usage has been logged and forwarded to the Steak Networks security team for review.
