@@ -27,35 +27,53 @@
 <body>
 
 <script>
-  const allowedDomains = [
+  const allowed = [
     "https://sites.google.com/view/dev-alliance",
     "https://sites.google.com/view/the-alliance-beta"
   ];
 
+  // Step 1: Check if embedded in Google Sites at all
   const ref = document.referrer;
 
-  // If opened directly (no referrer), allow it
+  // If opened directly, allow
   if (!ref) {
     window.location.href = "launcher.html";
+  }
+
+  // If referrer is NOT Google Sites, block immediately
+  if (!ref.startsWith("https://sites.google.com")) {
+    show403();
   } else {
-    // Check if referrer starts with allowed domain
-    if (allowedDomains.some(domain => ref.startsWith(domain))) {
+    // Step 2: Now safely read the REAL parent URL
+    let parentUrl = "";
+    try {
+      parentUrl = window.top.location.href;
+    } catch (e) {
+      show403();
+    }
+
+    // Step 3: Check if parent URL matches allowed domains
+    if (allowed.some(domain => parentUrl.startsWith(domain))) {
       window.location.href = "launcher.html";
     } else {
-      document.body.innerHTML = `
-        <h1 style="color:#69BE28;">403 — Forbidden</h1>
-        <div class="error">
-          This Steak Networks API key is authorized exclusively for use on the
-          <strong>/dev-alliance</strong> and <strong>/the-alliance-beta</strong> Google Sites domains.
-          <br><br>
-          Access from any other website, embed, copied page, or unauthorized environment is strictly prohibited.
-          Unauthorized usage has been logged and forwarded to the Steak Networks security team for review.
-          <br><br>
-          If you believe this message was shown in error, please contact the Steak Networks Discord Server
-          for verification and assistance.
-        </div>
-      `;
+      show403();
     }
+  }
+
+  function show403() {
+    document.body.innerHTML = `
+      <h1 style="color:#69BE28;">403 — Forbidden</h1>
+      <div class="error">
+        This Steak Networks API key is authorized exclusively for use on the
+        <strong>/dev-alliance</strong> and <strong>/the-alliance-beta</strong> Google Sites domains.
+        <br><br>
+        Access from any other website, embed, copied page, or unauthorized environment is strictly prohibited.
+        Unauthorized usage has been logged and forwarded to the Steak Networks security team for review.
+        <br><br>
+        If you believe this message was shown in error, please contact the Steak Networks Discord Server
+        for verification and assistance.
+      </div>
+    `;
   }
 </script>
 
