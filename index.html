@@ -7,11 +7,11 @@
     body {
       font-family: Arial, sans-serif;
       padding: 40px;
-      background: #002244; /* Seahawks navy */
-      color: #A5ACAF; /* Seahawks gray */
+      background: #002244;
+      color: #A5ACAF;
     }
     h1 {
-      color: #69BE28; /* Seahawks action green */
+      color: #69BE28;
     }
     .error {
       border: 3px solid #69BE28;
@@ -25,45 +25,39 @@
   </style>
 </head>
 <body>
-  <h1>Verifying access…</h1>
 
-  <script>
-    let authorized = false;
+<script>
+  const allowedDomains = [
+    "https://sites.google.com/view/dev-alliance",
+    "https://sites.google.com/view/the-alliance-beta"
+  ];
 
-    const allowedDomains = [
-      "sites.google.com/view/dev-alliance",
-      "sites.google.com/view/the-alliance-beta"
-    ];
+  const ref = document.referrer;
 
-    window.addEventListener("message", (event) => {
-      const parentUrl = event.data?.url;
-      if (!parentUrl) return;
+  // If opened directly (no referrer), allow it
+  if (!ref) {
+    window.location.href = "launcher.html";
+  } else {
+    // Check if referrer starts with allowed domain
+    if (allowedDomains.some(domain => ref.startsWith(domain))) {
+      window.location.href = "launcher.html";
+    } else {
+      document.body.innerHTML = `
+        <h1 style="color:#69BE28;">403 — Forbidden</h1>
+        <div class="error">
+          This Steak Networks API key is authorized exclusively for use on the
+          <strong>/dev-alliance</strong> and <strong>/the-alliance-beta</strong> Google Sites domains.
+          <br><br>
+          Access from any other website, embed, copied page, or unauthorized environment is strictly prohibited.
+          Unauthorized usage has been logged and forwarded to the Steak Networks security team for review.
+          <br><br>
+          If you believe this message was shown in error, please contact the Steak Networks Discord Server
+          for verification and assistance.
+        </div>
+      `;
+    }
+  }
+</script>
 
-      if (allowedDomains.some(domain => parentUrl.startsWith("https://" + domain))) {
-        authorized = true;
-        window.location.href = "launcher.html"; // your existing launcher
-      }
-    });
-
-    setTimeout(() => {
-      if (!authorized) {
-        document.body.innerHTML = `
-          <h1 style="color:#69BE28;">403 — Forbidden</h1>
-          <div class="error">
-            This Steak Networks API key is authorized exclusively for use on the
-            <strong>/dev-alliance</strong> and <strong>/the-alliance-beta</strong> Google Sites domains.
-            <br><br>
-            Access from any other website, embed, copied page, or unauthorized environment is strictly prohibited.
-            <br><br>
-            This access attempt has been logged and forwarded to the Steak Networks security team for review.
-            Continued unauthorized usage may result in automated restrictions.
-            <br><br>
-            If you believe this message was shown in error, please contact the Steak Networks Discord Server
-            for verification and assistance.
-          </div>
-        `;
-      }
-    }, 4000);
-  </script>
 </body>
 </html>
